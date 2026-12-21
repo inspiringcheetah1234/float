@@ -17,3 +17,8 @@ window.RESTAURANT = {
   // Shown at checkout for delivery orders.
   deliveryNote: 'Delivery charges depend on your area and will be confirmed on WhatsApp.',
 };
+
+window.TRACKING = {
+  // Meta (Facebook/Instagram) Pixel ID from Events Manager. Leave empty to turn tracking off.
+  metaPixelId: '',
+};

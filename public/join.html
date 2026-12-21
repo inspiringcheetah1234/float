@@ -70,6 +70,8 @@
     <a class="back" href="/waitlist">← Back</a>
   </main>
 
+  <script src="config.js"></script>
+  <script src="pixel.js"></script>
   <script>
     const form = document.getElementById('waitlist-form');
     const button = form.querySelector('button[type="submit"]');
@@ -101,6 +103,7 @@
           body: JSON.stringify(data),
         });
         if (res.ok) {
+          window.track('Lead', { content_name: 'Waitlist sign-up', content_category: data.excitedFor });
           form.hidden = true;
           document.getElementById('success').hidden = false;
           return;

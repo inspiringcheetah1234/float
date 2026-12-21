@@ -53,6 +53,10 @@ npm start              # http://localhost:3000
 - Until `whatsapp` is a real number, checkout tells customers online ordering opens soon and points them to Instagram, so no order goes to a number nobody reads.
 - The waitlist page now lives at `/waitlist` (`public/waitlist.html` and `public/join.html`). Old `/home` links redirect to `/`.
 
+## Meta Pixel
+
+Set `metaPixelId` in `public/config.js` to turn it on (empty = off). Every page sends `PageView`. The main site also sends `AddToCart` (each dish added), `InitiateCheckout` (Checkout pressed), `Lead` (delivery or pickup order sent to WhatsApp) and `Schedule` (table booking sent), with dish IDs and PKR values. A waitlist sign-up sends `Lead`. The site can only see the WhatsApp button being pressed, not whether the customer then tapped send.
+
 ## Customise
 
 - **Brand:** colours follow the brand guidelines (Ember Maroon `#531117`, Warm Parchment `#CDC0AA`). The display face Giliran isn't on Google Fonts, so Cinzel stands in. To use Giliran, add its font files to `public/` and point `--display` in `styles.css` at it.

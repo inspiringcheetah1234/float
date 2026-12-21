@@ -46,6 +46,13 @@
   const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
   const subtotal = () => lines().reduce((a, l) => a + l.total, 0);
 
+  // Meta Pixel (pixel.js); a no-op until a Pixel ID is set in config.js.
+  const track = (event, params) => window.track && window.track(event, params);
+  const cartParams = () => ({
+    content_ids: Object.keys(cart), content_type: 'product', value: subtotal(), currency: 'PKR',
+    contents: lines().map((l) => ({ id: l.key, quantity: l.qty, item_price: l.price })),
+  });
+
   function setQty(key, qty) {
     if (qty <= 0) delete cart[key]; else cart[key] = Math.min(qty, 99);
     save();
@@ -98,6 +105,7 @@
     const key = btn.dataset.add;
     setQty(key, (cart[key] || 0) + 1);
     const p = products[key];
+    track('AddToCart', { content_ids: [key], content_name: p.name + (p.size ? ' (' + p.size + ')' : ''), content_type: 'product', value: p.price, currency: 'PKR' });
     toast(`Added ${p.name}${p.size ? ' (' + p.size + ')' : ''}`);
   });
 
@@ -176,6 +184,7 @@
   $('#cart-open').addEventListener('click', () => openDrawer('cart'));
   $('#cart-bar').addEventListener('click', () => openDrawer('cart'));
   $('#to-checkout').addEventListener('click', () => {
+    track('InitiateCheckout', { ...cartParams(), num_items: count() });
     if (form.mode.value === 'dinein' && count() > 0) form.mode.value = 'delivery';
     showStep('checkout');
   });
@@ -340,6 +349,8 @@
     const url = `https://wa.me/${R.whatsapp}?text=${encodeURIComponent(buildMessage(d))}`;
     $('#wa-retry').href = url;
     // Opened inside the submit handler so browsers treat it as a user action.
+    // Bookings count as Schedule; delivery and pickup orders as Lead (no payment happens on the site).
+    track(d.mode === 'dinein' ? 'Schedule' : 'Lead', { ...cartParams(), content_category: d.mode });
     const win = window.open(url, '_blank', 'noopener');
     if (!win) window.location.href = url;
     showStep('sent');
