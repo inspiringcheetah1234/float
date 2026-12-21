@@ -20,5 +20,5 @@ window.RESTAURANT = {
 
 window.TRACKING = {
   // Meta (Facebook/Instagram) Pixel ID from Events Manager. Leave empty to turn tracking off.
-  metaPixelId: '',
+  metaPixelId: '1638720997511011',
 };
