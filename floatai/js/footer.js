@@ -5,7 +5,7 @@ export function createFooter({ box, canvas, paths, small }) {
   const g = canvas.getContext('2d'), rnd = seeded(7);
   let tiles = [], cell = 4, W = 0, H = 0, dpr = 1, start = 0; const mouse = { x: -1e4, y: -1e4 };
   function build() {
-    dpr = Math.min(devicePixelRatio || 1, 2); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = W * dpr; canvas.height = H * dpr;
+    dpr = Math.min(devicePixelRatio || 1, small ? 3 : 2); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = W * dpr; canvas.height = H * dpr;
     const bw = box.clientWidth, k = bw / 537, ox = (W - bw) / 2, oy = H * (0.3 / 1.6), n = small ? 118 : 190;
     cell = bw / n; const c = document.createElement('canvas'), q = 3; c.width = n * q; c.height = Math.ceil((145 * k) / cell) * q;
     const p = c.getContext('2d', { willReadFrequently: true }); p.scale(c.width / 537, c.width / 537); paths.forEach((d) => p.fill(new Path2D(d)));
