@@ -2,277 +2,192 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Float AI · Systems that run your business</title>
-  <meta name="description" content="Float AI builds automated systems for growing businesses in Pakistan: websites and custom software, CRMs, stock and sales tracking, WhatsApp automation and AI receptionists. Based in Lahore.">
-  <meta name="theme-color" content="#060a10">
-  <meta property="og:title" content="Float AI · Systems that run your business">
-  <meta property="og:description" content="Websites, CRMs, stock and sales tracking, WhatsApp automation and AI receptionists, built around how your business works. Lahore, Pakistan.">
-  <meta property="og:url" content="https://float.pk">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Float AI</title>
+  <meta name="claude:search" content="Website of Float, a Lahore company that builds websites, CRMs, stock and sales systems, WhatsApp automation and AI receptionists. A cinematic 3D scroll story turns a drifting mess of messages and sheets into the Float logo, then shows an example day over the Lahore skyline and a WhatsApp message builder.">
+  <meta name="description" content="Float builds the system your business runs on: websites, CRMs, stock and sales tracking, WhatsApp automation and AI receptionists. Based in Lahore, Pakistan.">
+  <meta name="theme-color" content="#081627">
+  <link rel="canonical" href="https://float.pk/">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://float.pk/">
+  <meta property="og:title" content="Float AI: run the whole business on one system">
+  <meta property="og:description" content="Websites, CRMs, stock and sales tracking, WhatsApp automation and AI receptionists, built around how your business works.">
   <meta property="og:image" content="https://float.pk/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="vendor/three.module.min.js">
+  <link rel="stylesheet" href="css/site.css">
+  <script>
+    // "motion" switches on the pinned 3D version. Without it (no JavaScript, no WebGL, or the visitor
+    // has asked for less motion) the same content reads as a normal page.
+    (function (d) {
+      var gl = false;
+      try { gl = !!document.createElement('canvas').getContext('webgl2'); } catch (e) {}
+      if (gl && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion');
+    })(document.documentElement);
+  </script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#system">Skip to what we build</a>
 
-  <header class="nav" id="nav">
-    <div class="nav__inner">
-      <a class="brand" href="#top" aria-label="Float AI, back to top">
-        <img src="logo-white.png" alt="Float" width="546" height="155">
-      </a>
-      <nav class="nav__links" aria-label="Sections">
-        <a href="#what">What we build</a>
-        <a href="#how">How we work</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a class="btn btn--primary btn--sm" data-wa href="#contact">Talk to us</a>
-    </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 178 145"><path d="M89 0L178 36.5L89 73L0 36.5ZM0 74.5L23.6 64.7L89 93L154.4 64.7L178 74.5L89 111ZM22 117L38 110.4L89 132L140 110.4L156 117L89 145Z"/></symbol>
+    <symbol id="lockup" viewBox="0 0 537 145"><path d="M89 0L178 36.5L89 73L0 36.5ZM0 74.5L23.6 64.7L89 93L154.4 64.7L178 74.5L89 111ZM22 117L38 110.4L89 132L140 110.4L156 117L89 145Z"/><path d="M283.75 72.5H320.64V83.55H283.75ZM284.85 112H271.87V38.5H325.13V49.55H284.85ZM339.24 112V34.09H351.76V112ZM396 112.66Q387.44 112.66 380.73 108.98Q374.02 105.29 370.15 98.79Q366.28 92.3 366.28 83.99Q366.28 75.58 370.17 69.14Q374.06 62.71 380.73 59.03Q387.4 55.35 396 55.35Q404.6 55.35 411.33 59.02Q418.06 62.7 421.89 69.12Q425.72 75.54 425.72 83.99Q425.72 92.33 421.9 98.81Q418.08 105.29 411.32 108.98Q404.56 112.66 396 112.66ZM396 101.92Q400.95 101.92 404.79 99.74Q408.63 97.56 410.85 93.49Q413.08 89.42 413.08 83.99Q413.08 78.48 410.85 74.47Q408.63 70.45 404.79 68.28Q400.95 66.1 396.05 66.1Q391.15 66.1 387.31 68.28Q383.47 70.45 381.2 74.47Q378.92 78.48 378.92 83.99Q378.92 89.42 381.2 93.49Q383.47 97.56 387.3 99.74Q391.14 101.92 396 101.92ZM473.83 112V100.56L473.21 98.21V78.31Q473.21 72.47 469.67 69.2Q466.13 65.93 459.01 65.93Q454.25 65.93 449.68 67.43Q445.11 68.93 441.89 71.51L436.94 62.35Q441.4 58.91 447.61 57.13Q453.83 55.35 460.55 55.35Q472.55 55.35 479.14 61.15Q485.73 66.94 485.73 79V112ZM456.2 112.66Q449.84 112.66 445.12 110.54Q440.39 108.41 437.83 104.61Q435.27 100.81 435.27 95.97Q435.27 91.28 437.53 87.54Q439.78 83.8 444.88 81.56Q449.99 79.33 458.43 79.33H474.94V87.87H459.21Q452.34 87.87 449.98 90.09Q447.62 92.32 447.62 95.5Q447.62 99.14 450.54 101.28Q453.46 103.41 458.6 103.41Q463.63 103.41 467.56 101.18Q471.49 98.95 473.21 94.57L475.39 102.47Q473.44 107.33 468.55 110Q463.66 112.66 456.2 112.66ZM525.33 112.66Q516.27 112.66 511.3 107.96Q506.33 103.25 506.33 94.09V43.68H518.85V93.78Q518.85 97.86 520.94 100.1Q523.03 102.35 526.87 102.35Q531.27 102.35 534.26 100L537.9 108.94Q535.56 110.81 532.21 111.73Q528.86 112.66 525.33 112.66ZM497.1 66.34V56.26H534.09V66.34Z"/></symbol>
+    <symbol id="word" viewBox="0 0 537 145"><path d="M283.75 72.5H320.64V83.55H283.75ZM284.85 112H271.87V38.5H325.13V49.55H284.85ZM339.24 112V34.09H351.76V112ZM396 112.66Q387.44 112.66 380.73 108.98Q374.02 105.29 370.15 98.79Q366.28 92.3 366.28 83.99Q366.28 75.58 370.17 69.14Q374.06 62.71 380.73 59.03Q387.4 55.35 396 55.35Q404.6 55.35 411.33 59.02Q418.06 62.7 421.89 69.12Q425.72 75.54 425.72 83.99Q425.72 92.33 421.9 98.81Q418.08 105.29 411.32 108.98Q404.56 112.66 396 112.66ZM396 101.92Q400.95 101.92 404.79 99.74Q408.63 97.56 410.85 93.49Q413.08 89.42 413.08 83.99Q413.08 78.48 410.85 74.47Q408.63 70.45 404.79 68.28Q400.95 66.1 396.05 66.1Q391.15 66.1 387.31 68.28Q383.47 70.45 381.2 74.47Q378.92 78.48 378.92 83.99Q378.92 89.42 381.2 93.49Q383.47 97.56 387.3 99.74Q391.14 101.92 396 101.92ZM473.83 112V100.56L473.21 98.21V78.31Q473.21 72.47 469.67 69.2Q466.13 65.93 459.01 65.93Q454.25 65.93 449.68 67.43Q445.11 68.93 441.89 71.51L436.94 62.35Q441.4 58.91 447.61 57.13Q453.83 55.35 460.55 55.35Q472.55 55.35 479.14 61.15Q485.73 66.94 485.73 79V112ZM456.2 112.66Q449.84 112.66 445.12 110.54Q440.39 108.41 437.83 104.61Q435.27 100.81 435.27 95.97Q435.27 91.28 437.53 87.54Q439.78 83.8 444.88 81.56Q449.99 79.33 458.43 79.33H474.94V87.87H459.21Q452.34 87.87 449.98 90.09Q447.62 92.32 447.62 95.5Q447.62 99.14 450.54 101.28Q453.46 103.41 458.6 103.41Q463.63 103.41 467.56 101.18Q471.49 98.95 473.21 94.57L475.39 102.47Q473.44 107.33 468.55 110Q463.66 112.66 456.2 112.66ZM525.33 112.66Q516.27 112.66 511.3 107.96Q506.33 103.25 506.33 94.09V43.68H518.85V93.78Q518.85 97.86 520.94 100.1Q523.03 102.35 526.87 102.35Q531.27 102.35 534.26 100L537.9 108.94Q535.56 110.81 532.21 111.73Q528.86 112.66 525.33 112.66ZM497.1 66.34V56.26H534.09V66.34Z"/></symbol>
+  </svg>
+
+  <header class="head" id="head" data-ink="white">
+    <a class="head__logo" href="#top" aria-label="Float, back to the top"><svg viewBox="0 0 537 145" aria-hidden="true"><use href="#lockup"/></svg></a>
+    <nav aria-label="Main">
+      <a href="#system">What we build</a>
+      <a href="#day">A day on Float</a>
+      <a href="#how">How we work</a>
+    </nav>
+    <a class="btn btn--head" data-wa href="https://wa.me/923014652554">WhatsApp us</a>
   </header>
 
-  <main id="main">
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="top">
-      <canvas class="hero__field" id="field" aria-hidden="true"></canvas>
-      <div class="wrap hero__grid">
-        <div class="hero__copy">
-          <p class="eyebrow"><span class="dot"></span>Lahore · Automated business systems</p>
-          <h1 class="hero__title">One system that <span class="grad">runs your business</span> for you.</h1>
-          <p class="hero__lede">Float builds the software growing businesses actually need, from a simple CRM to a full setup covering sales, stock, staff and customers. No spreadsheets to chase. No WhatsApp threads to dig through.</p>
-          <div class="hero__cta">
-            <a class="btn btn--primary" data-wa href="#contact">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/></svg>
-              Book a call on WhatsApp
-            </a>
-            <a class="btn btn--ghost" href="#what">See what we build</a>
+  <main>
+    <!-- 1 and 2. The mess becomes the mark, the mark opens into the system -->
+    <section class="story" id="top" data-ink="white" aria-label="What Float does">
+      <div class="stage" id="stage">
+        <canvas id="scene" aria-hidden="true"></canvas>
+        <svg class="stage__word" id="stage-word" viewBox="0 0 537 145" aria-hidden="true"><use href="#word"/></svg>
+
+        <svg class="stage__mark" viewBox="0 0 178 145" aria-hidden="true"><use href="#mark"/></svg>
+        <div class="hero beat" id="hero">
+          <h1>Run the whole business on one system.</h1>
+          <p>Float designs it, builds it and looks after it for you, whether that's a simple CRM or the full operation.</p>
+          <div class="row">
+            <a class="btn" data-wa href="https://wa.me/923014652554">Talk to us on WhatsApp</a>
+            <a class="btn btn--line" href="#system">What we build</a>
           </div>
-          <ul class="hero__tags" aria-label="What Float builds">
-            <li>Websites</li><li>CRMs</li><li>Stock &amp; sales</li><li>WhatsApp automation</li><li>AI receptionists</li>
-          </ul>
         </div>
 
-        <figure class="orbit" aria-label="Diagram: Float connects WhatsApp, CRM, stock, sales, staff and an AI receptionist into one system">
-          <svg class="orbit__lines" viewBox="0 0 400 400" aria-hidden="true">
-            <defs>
-              <linearGradient id="ln" x1="0" x2="1">
-                <stop offset="0" stop-color="var(--accent)" stop-opacity="0"/>
-                <stop offset=".5" stop-color="var(--accent)" stop-opacity=".9"/>
-                <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <circle cx="200" cy="200" r="150" class="ring"/>
-            <circle cx="200" cy="200" r="96" class="ring ring--inner"/>
-            <g class="spokes">
-              <line x1="200" y1="200" x2="200" y2="50"/>
-              <line x1="200" y1="200" x2="330" y2="125"/>
-              <line x1="200" y1="200" x2="330" y2="275"/>
-              <line x1="200" y1="200" x2="200" y2="350"/>
-              <line x1="200" y1="200" x2="70" y2="275"/>
-              <line x1="200" y1="200" x2="70" y2="125"/>
-            </g>
-            <g class="pulses">
-              <circle r="3"><animateMotion dur="3s" repeatCount="indefinite" path="M200 50 L200 200"/></circle>
-              <circle r="3"><animateMotion dur="3.4s" begin=".6s" repeatCount="indefinite" path="M330 125 L200 200"/></circle>
-              <circle r="3"><animateMotion dur="2.8s" begin="1.2s" repeatCount="indefinite" path="M200 200 L330 275"/></circle>
-              <circle r="3"><animateMotion dur="3.2s" begin=".3s" repeatCount="indefinite" path="M200 350 L200 200"/></circle>
-              <circle r="3"><animateMotion dur="3.6s" begin="1.5s" repeatCount="indefinite" path="M200 200 L70 275"/></circle>
-              <circle r="3"><animateMotion dur="3s" begin=".9s" repeatCount="indefinite" path="M70 125 L200 200"/></circle>
-            </g>
-          </svg>
-          <div class="orbit__core"><svg viewBox="0 -0.7 178 146" aria-hidden="true"><path d="M89 0L178 36.5L89 73L0 36.5Z"/><path d="M0 74.5L23.6 64.7L89 93L154.4 64.7L178 74.5L89 111Z"/><path d="M22 117L38 110.4L89 132L140 110.4L156 117L89 145Z"/></svg></div>
-          <div class="node" style="--x:50%;--y:12.5%;--d:0s"><b>WhatsApp</b><small>orders &amp; replies</small></div>
-          <div class="node" style="--x:82.5%;--y:31.25%;--d:.8s"><b>CRM</b><small>leads → deals</small></div>
-          <div class="node" style="--x:82.5%;--y:68.75%;--d:1.6s"><b>Stock</b><small>factory → outlet</small></div>
-          <div class="node" style="--x:50%;--y:87.5%;--d:.4s"><b>Sales &amp; profit</b><small>live totals</small></div>
-          <div class="node" style="--x:17.5%;--y:68.75%;--d:1.2s"><b>Staff</b><small>attendance</small></div>
-          <div class="node node--ai" style="--x:17.5%;--y:31.25%;--d:2s"><b>AI receptionist</b><small>answers 24/7</small></div>
-        </figure>
+        <p class="beat say" id="say-mess">Right now it lives in spreadsheets, WhatsApp threads and somebody's memory.</p>
+        <p class="beat say say--mid" id="say-gather">We bring it together.</p>
+
+        <div class="layers" id="layers">
+          <section class="beat layer">
+            <h2>What your customers see</h2>
+            <p>A website that fits the way you sell, and the ads and content that bring people to it.</p>
+            <ul><li>Business websites</li><li>Web apps and custom software</li><li>Ads, content and campaigns, with our sister agency Peregrine Marketing</li></ul>
+          </section>
+          <section class="beat layer">
+            <h2>What answers them</h2>
+            <p>Customers get a reply at any hour, and the details reach your team without anyone copying them across.</p>
+            <ul><li>WhatsApp automations</li><li>AI chatbots</li><li>AI receptionists</li></ul>
+          </section>
+          <section class="beat layer">
+            <h2>What runs the place</h2>
+            <p>One set of numbers for everybody, from the factory floor to the shop counter.</p>
+            <ul><li>CRM and sales pipeline</li><li>Stock, factory to outlet</li><li>Sales and profit</li><li>Payables and receivables</li><li>Staff attendance</li></ul>
+          </section>
+          <section class="beat layer layer--all">
+            <h2>Start with one layer. Add the rest when you need them.</h2>
+            <p>Float doesn't sell a fixed product. You get the system your business actually needs.</p>
+          </section>
+        </div>
+        <p class="stage__note beat" id="scene-note">Screens show example data.</p>
       </div>
+      <span class="anchor" id="system"></span>
     </section>
 
-    <!-- ============ PROBLEM ============ -->
-    <section class="shift">
-      <div class="wrap shift__grid">
-        <div class="reveal">
-          <p class="eyebrow">The problem</p>
-          <h2>Your business has outgrown spreadsheets.</h2>
-        </div>
-        <div class="shift__compare reveal">
-          <div class="col col--before">
-            <p class="col__label">Today</p>
-            <ul>
-              <li>Orders lost in WhatsApp threads</li>
-              <li>Stock counted by hand at every outlet</li>
-              <li>Five spreadsheets, none of them current</li>
-              <li>Follow-ups that depend on someone remembering</li>
-              <li>Customers waiting for a reply after hours</li>
-            </ul>
+    <!-- 3. A day on Float: scroll is the clock -->
+    <section class="day" id="day" data-ink="white" aria-labelledby="day-title">
+      <div class="sky" id="sky">
+        <div class="sky__stars" aria-hidden="true"></div>
+        <div class="sky__sun" id="sun" aria-hidden="true"></div>
+        <div class="sky__moon" id="moon" aria-hidden="true"></div>
+        <svg class="sky__kites" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g class="kite" style="--d:0s"><path d="M1010 120l26 34-26 40-26-40z" fill="#fff"/><path d="M1010 194c-30 90-10 170-90 306" fill="none" stroke="#fff" stroke-width="1" opacity=".55"/></g>
+          <g class="kite" style="--d:-2s"><path d="M760 60l20 26-20 31-20-31z" fill="#0f2a47"/><path d="M760 117c40 110-20 230 30 383" fill="none" stroke="#fff" stroke-width="1" opacity=".45"/></g>
+          <g class="kite" style="--d:-3.4s"><path d="M1330 200l18 24-18 28-18-28z" fill="#cfe4f7"/><path d="M1330 252c-20 80 20 150-20 248" fill="none" stroke="#fff" stroke-width="1" opacity=".45"/></g>
+        </svg>
+        <svg class="sky__city" viewBox="0 0 1600 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <g id="city-far"><path d="M0 360V236h54v-30h46v30h38v-52h62v52h44v-22h70v22h40v-70h12v-22h30v22h12v70h52v-34h64v34h40v-58h70v58h36v-20h84v20h48v-84h56v84h50v-40h60v40h40v-24h70v24h46v-62h64v62h48v-34h70v34h52v-52h60v52h84v-24h50v24h58v-46h44v46h32v124z"/></g>
+          <g id="city">
+            <!-- Badshahi Mosque -->
+            <path d="M150 360V262h330v98zM222 262v-22h186v22z"/>
+            <path d="M270 240c0-12 6-16 10-22-20-14-20-46 35-78 55 32 55 64 35 78 4 6 10 10 10 22zM312 142l3-24 3 24z"/>
+            <path d="M214 246c0-9 4-12 7-16-13-10-13-32 23-54 36 22 36 44 23 54 3 4 7 7 7 16zM242 178l2-17 2 17zM356 246c0-9 4-12 7-16-13-10-13-32 23-54 36 22 36 44 23 54 3 4 7 7 7 16zM384 178l2-17 2 17z"/>
+            <path d="M112 360l5-214h26l5 214zM109 146h42v-8h-42zM116 138v-22h28v22zM112 116h36c-2-14-10-22-18-26-8 4-16 12-18 26zM128 92l2-14 2 14zM482 360l5-214h26l5 214zM479 146h42v-8h-42zM486 138v-22h28v22zM482 116h36c-2-14-10-22-18-26-8 4-16 12-18 26zM498 92l2-14 2 14z"/>
+            <!-- shops and flats -->
+            <path d="M0 360v-74h58v-18h54v92zM520 360v-86h70v-34h62v34h40v-52h84v52h36v-20h72v106zM1074 360v-62h60v-46h72v46h44v62z"/>
+            <!-- Minar-e-Pakistan -->
+            <path transform="translate(-278)" d="M1060 360c4-20 26-30 48-34 2-14 14-22 26-26l14-186h24l14 186c12 4 24 12 26 26 22 4 44 14 48 34zM1140 116h40v-10h-40zM1146 106V86h28v20zM1143 86c2-14 8-22 17-28 9 6 15 14 17 28zM1158 60l2-26 2 26z"/>
+            <path d="M1260 360v-70h50v-40h76v40h30v-76h70v76h44v-28h70v98z"/>
+          </g>
+          <g id="city-lights"><path d="M534 290h10v12h-10zM556 312h10v12h-10zM604 258h10v12h-10zM626 280h10v12h-10zM604 304h10v12h-10zM706 240h10v12h-10zM730 262h10v12h-10zM752 240h10v12h-10zM706 288h10v12h-10zM752 310h10v12h-10zM796 288h10v12h-10zM834 272h10v12h-10zM1148 270h10v12h-10zM1174 292h10v12h-10zM1090 316h10v12h-10zM1322 268h10v12h-10zM1346 292h10v12h-10zM1366 268h10v12h-10zM1430 232h10v12h-10zM1452 256h10v12h-10zM1430 284h10v12h-10zM1500 306h10v12h-10zM1548 284h10v12h-10zM1572 306h10v12h-10zM20 304h10v12h-10zM74 286h10v12h-10zM302 290c0-20 26-20 26 0v50h-26zM206 300c0-14 18-14 18 0v38h-18zM250 300c0-14 18-14 18 0v38h-18zM362 300c0-14 18-14 18 0v38h-18zM406 300c0-14 18-14 18 0v38h-18zM878 140h8v10h-8zM878 170h8v10h-8zM878 200h8v10h-8zM878 230h8v10h-8zM878 260h8v10h-8z"/></g>
+        </svg>
+
+        <div class="day__in">
+          <div class="day__left">
+            <h2 id="day-title">One day on Float</h2>
+            <p>An example day for a clothing brand with a factory and three outlets. Nobody had to chase anything.</p>
+            <p class="clock" id="clock" aria-hidden="true">02:14</p>
           </div>
-          <div class="col col--after">
-            <p class="col__label">With Float</p>
-            <ul>
-              <li>Every order and lead in one pipeline</li>
-              <li>Stock tracked from factory to outlet</li>
-              <li>Sales, profit, payables and receivables, live</li>
-              <li>Follow-ups sent automatically</li>
-              <li>An AI receptionist that answers around the clock</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SERVICES ============ -->
-    <section class="services" id="what">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow">What we build</p>
-          <h2>Not one fixed product.<br><span class="muted">The system your business needs.</span></h2>
-        </div>
-
-        <div class="cards">
-          <article class="card card--wide reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h4"/></svg></div>
-            <p class="card__num">01</p>
-            <h3>CRMs &amp; business management</h3>
-            <p>The core of how your business runs, built around how you already work.</p>
-            <ul class="chips">
-              <li>Sales pipelines</li>
-              <li>Multi-location stock</li>
-              <li>Sales &amp; profit tracking</li>
-              <li>Payables &amp; receivables</li>
-              <li>Staff attendance</li>
-              <li>Team management</li>
-            </ul>
-          </article>
-
-          <article class="card card--ai reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
-            <p class="card__num">02</p>
-            <h3>Automation &amp; AI</h3>
-            <p>WhatsApp automations, AI chatbots and AI receptionists that answer customers, take orders and book appointments around the clock.</p>
-            <div class="chat" aria-label="Example WhatsApp conversation with an AI receptionist">
-              <p class="chat__msg chat__msg--in">Salam, are you open Sunday? Want to book for 6.</p>
-              <p class="chat__msg chat__msg--out">Wa alaikum salam! Yes, 12pm–11pm. I've held a table for 6 at 8pm Sunday. Shall I confirm?</p>
-              <p class="chat__typing"><span></span><span></span><span></span></p>
-            </div>
-          </article>
-
-          <article class="card reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
-            <p class="card__num">03</p>
-            <h3>Websites &amp; custom software</h3>
-            <p>Business websites, web apps and software built for how each client works, not bent to fit a template.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24"><path d="M3 11l15-6v14L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-4"/></svg></div>
-            <p class="card__num">04</p>
-            <h3>Digital &amp; creative marketing</h3>
-            <p>Ads, content and campaigns that bring people into the system, together with our sister agency, Peregrine Marketing.</p>
-          </article>
+          <ol class="feed" id="feed">
+            <li><time>02:14</time><div><h3>A customer asks about Sunday hours</h3><p>The AI receptionist answers her. Everyone else is asleep.</p></div></li>
+            <li><time>09:02</time><div><h3>14 of 15 staff are in</h3><p>Attendance is marked as they arrive. The one missing has approved leave.</p></div></li>
+            <li><time>11:40</time><div><h3>A kurta sells in DHA</h3><p>Stock drops from 5 to 4 there, and the website shows it straight away.</p></div></li>
+            <li><time>13:05</time><div><h3>DHA is running low</h3><p>The factory gets a transfer request with the sizes already filled in.</p></div></li>
+            <li><time>16:30</time><div><h3>Rs 48,000 is overdue</h3><p>The shop that owes it gets a polite WhatsApp reminder with the invoice attached.</p></div></li>
+            <li><time>19:20</time><div><h3>An ad brings in a wholesale enquiry</h3><p>It lands in the CRM with the whole chat, and sales gets a follow-up task.</p></div></li>
+            <li><time>22:00</time><div><h3>The day closes itself</h3><p>The owner gets one message: sales, costs and profit for all three outlets.</p></div></li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <!-- ============ WHO ============ -->
-    <section class="who">
-      <div class="wrap who__inner reveal">
-        <p class="eyebrow">Who it's for</p>
-        <p class="who__quote">Growing businesses that run on <em>spreadsheets</em>, <em>WhatsApp threads</em> and <em>manual follow-ups</em>, and want one system that runs things for them.</p>
-        <ul class="who__list">
-          <li>Restaurants &amp; cafés</li>
-          <li>Retail &amp; multi-outlet brands</li>
-          <li>Manufacturers &amp; distributors</li>
-          <li>Clinics &amp; services</li>
-          <li>Trading businesses</li>
-        </ul>
+    <!-- 4. How we work: four sheets that stack up as you scroll -->
+    <section class="how" id="how" data-ink="navy" aria-labelledby="how-title">
+      <h2 id="how-title">How we get you there</h2>
+      <ol>
+        <li data-ink="navy"><h3>Look</h3><p>Every project starts with how your business runs today: who does what, where the numbers live, and what keeps going wrong.</p></li>
+        <li data-ink="navy"><h3>Design</h3><p>We plan the system around that, sized to what you need. It might be one CRM. It might be everything.</p></li>
+        <li data-ink="white"><h3>Build</h3><p>We build it, launch it and get your team working in it.</p></li>
+        <li data-ink="white" id="support"><h3>Support</h3><p>We stay after launch to fix things, adjust them and add to the system as you grow.</p></li>
+      </ol>
+    </section>
+
+    <section class="fit" data-ink="white">
+      <div>
+        <h2>Who it's for</h2>
+        <p>Growing businesses that still run on spreadsheets, WhatsApp threads and manual follow-ups, and want one system to run things for them.</p>
+      </div>
+      <div>
+        <h2>What it costs</h2>
+        <p>Every quote is worked out for the business it's for. Tell us what you need and we'll price exactly that.</p>
       </div>
     </section>
 
-    <!-- ============ PROCESS ============ -->
-    <section class="process" id="how">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow">How we work</p>
-          <h2>From how you run today<br><span class="muted">to a system that runs itself.</span></h2>
+    <!-- 5. Contact: tap what hurts, the WhatsApp message writes itself -->
+    <section class="contact" id="contact" data-ink="white" aria-labelledby="contact-title">
+      <div class="contact__in">
+        <div>
+          <h2 id="contact-title">What's slowing you down?</h2>
+          <p>Pick anything that sounds familiar. We'll write the WhatsApp message for you.</p>
+          <div class="picks" id="picks" role="group" aria-label="Problems you want fixed"></div>
+          <label for="biz">Business name <span>(optional)</span></label>
+          <input id="biz" type="text" maxlength="60" autocomplete="organization">
         </div>
-        <ol class="steps">
-          <li class="step reveal">
-            <span class="step__n">01</span>
-            <h3>Look</h3>
-            <p>We start by understanding how your business runs today: who does what, where the data lives, what slows you down.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step__n">02</span>
-            <h3>Design</h3>
-            <p>We map the system you need, sized to your business, from one CRM to the whole operation.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step__n">03</span>
-            <h3>Build &amp; launch</h3>
-            <p>We build it, move your data in, and get your team using it.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step__n">04</span>
-            <h3>Support</h3>
-            <p>We stay on after launch to fix, adjust and add to it as you grow.</p>
-          </li>
-        </ol>
-        <div class="pricing reveal">
-          <div>
-            <p class="eyebrow">Pricing</p>
-            <p class="pricing__text">Personalised to your scope. You pay for the system your business needs, nothing bolted on.</p>
-          </div>
-          <a class="btn btn--ghost" data-wa href="#contact">Get a quote</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CONTACT ============ -->
-    <section class="contact" id="contact">
-      <div class="wrap">
-        <div class="contact__panel reveal">
-          <div class="contact__glow" aria-hidden="true"></div>
-          <p class="eyebrow">Start here</p>
-          <h2>Tell us how your business runs.<br><span class="grad">We'll show you what it could look like.</span></h2>
-          <p class="contact__lede">A short call, no obligation. We'll ask how things work today and suggest where a system would save you the most time.</p>
-          <div class="contact__actions">
-            <a class="btn btn--primary btn--lg" data-wa href="#">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/></svg>
-              Book a call on WhatsApp
-            </a>
-            <a class="btn btn--ghost btn--lg" href="mailto:hello@float.pk?subject=Float%20AI%20enquiry">Email hello@float.pk</a>
-          </div>
-          <dl class="contact__meta">
-            <div><dt>WhatsApp / Phone</dt><dd><a href="tel:+923014652554">+92 301 4652554</a></dd></div>
-            <div><dt>Email</dt><dd><a href="mailto:hello@float.pk">hello@float.pk</a></dd></div>
-            <div><dt>Based in</dt><dd>Lahore, Pakistan</dd></div>
-          </dl>
+        <div class="send">
+          <p class="send__bubble" id="message" aria-live="polite">Hi Float, I'd like to book a call about a system for my business.</p>
+          <a class="btn btn--white" id="send" data-wa href="https://wa.me/923014652554">Send on WhatsApp</a>
+          <p class="send__alt">Or call <a href="tel:+923014652554">+92 301 4652554</a><br>or email <a href="mailto:hello@float.pk">hello@float.pk</a></p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <a class="brand" href="#top" aria-label="Float AI, back to top">
-        <img src="logo-white.png" alt="Float" width="546" height="155">
-      </a>
-      <p class="footer__note">Automated systems for growing businesses. Marketing with our sister agency, Peregrine Marketing.</p>
-      <p class="footer__copy">© <span id="year">2026</span> Float · float.pk · Lahore</p>
-    </div>
+  <footer class="foot" data-ink="white">
+    <div class="foot__word" id="foot-word"><svg viewBox="0 0 537 145" role="img" aria-label="Float"><use href="#lockup"/></svg><canvas id="foot-canvas" aria-hidden="true"></canvas></div>
+    <div class="foot__row"><p>Float, Lahore, Pakistan</p><p>float.pk</p><p>Marketing with Peregrine Marketing</p><p>&copy; <span id="year">2026</span> Float</p></div>
   </footer>
 
-  <a class="wa-float" data-wa href="#contact" aria-label="Chat with Float on WhatsApp">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/><path d="M9 9.5c.3 1.8 1.7 3.6 3.6 4.4l1-1 1.6.7-.3 1.4c-3 .2-6.4-3-6.6-6l1.4-.4.7 1.6z" fill="currentColor" stroke="none"/></svg>
-  </a>
-
-  <script src="main.js" defer></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
