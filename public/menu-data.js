@@ -7,6 +7,7 @@
 //   price    for items with a single price
 //   options  instead of price, for items sold in sizes: [{ label, price }]
 //   tag      small label such as 'Special' (optional)
+//   image    photo path, e.g. 'images/menu/<id>.jpg' (optional, square, ~480px)
 
 const halfFull = (half, full) => [{ label: 'Half', price: half }, { label: 'Full', price: full }];
 const full = (price) => [{ label: 'Full', price }];
@@ -15,9 +16,9 @@ window.MENU = [
   {
     category: 'TM Flame Special',
     items: [
-      { id: 'grilled-rahu-fish', name: 'Grilled Rahu Fish', tag: 'Seasonal', options: halfFull(1345, 2445) },
-      { id: 'peshawari-maghaz-karahi', name: 'Peshawari Maghaz Karahi', options: full(2645) },
-      { id: 'lamb-ribs-pulao', name: 'Lamb Ribs with Pulao', options: full(5445) },
+      { id: 'grilled-rahu-fish', image: 'images/menu/grilled-rahu-fish.jpg', name: 'Grilled Rahu Fish', tag: 'Seasonal', options: halfFull(1345, 2445) },
+      { id: 'peshawari-maghaz-karahi', image: 'images/menu/peshawari-maghaz-karahi.jpg', name: 'Peshawari Maghaz Karahi', options: full(2645) },
+      { id: 'lamb-ribs-pulao', image: 'images/menu/lamb-ribs-pulao.jpg', name: 'Lamb Ribs with Pulao', options: full(5445) },
     ],
   },
   {

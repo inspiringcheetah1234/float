@@ -146,13 +146,19 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; letter-spacing: 
   font-weight: 500; font-size: 1.35rem; letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 8px;
 }
 .menu__cat h3::before, .menu__cat h3::after { content: '–'; font-weight: 400; }
+@media (max-width: 480px) { .menu__cat h3 { font-size: 1.1rem; letter-spacing: 0.18em; gap: 10px; text-align: center; } }
 .menu__cat ul { list-style: none; margin: 0; padding: 0; }
 
-.dish {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px;
-  padding: 14px 0; border-bottom: 1px solid var(--paper-line);
-}
+.dish { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--paper-line); }
+.dish__main { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
 .dish__text { flex: 1 1 260px; min-width: 0; }
+.dish__photo {
+  flex: none; width: 92px; height: 92px; object-fit: cover; border-radius: 3px;
+  border: 1px solid var(--paper-line); background: var(--paper);
+}
+.dish__photo--none { background: url('brandmark.png') center / 56% no-repeat, rgba(83, 17, 23, 0.55); opacity: 0.35; }
+@media (min-width: 700px) { .dish__photo { width: 116px; height: 116px; } }
+@media (max-width: 420px) { .dish--photo .dish__text { flex-basis: 100%; } }
 .dish h4 { font-weight: 500; font-size: 0.98rem; letter-spacing: 0.1em; text-transform: uppercase; }
 .dish p { margin: 4px 0 0; font-size: 0.85rem; font-style: italic; color: rgba(83, 17, 23, 0.75); }
 .tag { font-family: var(--body); font-style: italic; text-transform: none; letter-spacing: 0; font-size: 0.82rem; color: rgba(83, 17, 23, 0.65); margin-left: 4px; }

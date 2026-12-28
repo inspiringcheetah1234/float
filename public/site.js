@@ -70,25 +70,37 @@
   $('#menu-tabs').innerHTML = MENU.map((cat) =>
     `<a href="#cat-${slug(cat.category)}">${esc(cat.category)}</a>`).join('');
 
-  $('#menu-body').innerHTML = MENU.map((cat) => `
+  // A photo is shown when the dish has `image` in menu-data.js. In a category where some
+  // dishes have photos, the others get a plain brandmark tile so the rows stay aligned.
+  const photo = (item) => item.image
+    ? `<img class="dish__photo" src="${esc(item.image)}" alt="${esc(item.name)}" width="320" height="320" loading="lazy" decoding="async">`
+    : '<div class="dish__photo dish__photo--none" aria-hidden="true"></div>';
+
+  $('#menu-body').innerHTML = MENU.map((cat) => {
+    const withPhotos = cat.items.some((item) => item.image);
+    return `
     <section class="menu__cat" id="cat-${slug(cat.category)}">
       <h3>${esc(cat.category)}</h3>
       ${cat.note ? `<p class="menu__note">${esc(cat.note)}</p>` : ''}
       <ul>
         ${cat.items.map((item) => `
-          <li class="dish">
-            <div class="dish__text">
-              <h4>${esc(item.name)}${item.tag ? ` <span class="tag">${esc(item.tag)}</span>` : ''}</h4>
-              ${item.desc ? `<p>${esc(item.desc)}</p>` : ''}
-            </div>
-            <div class="dish__buy">
-              ${item.options
-                ? item.options.map((o, i) => buyButton(item.id + ':' + i, o.label, o.price)).join('')
-                : buyButton(item.id, '', item.price)}
+          <li class="dish${withPhotos ? ' dish--photo' : ''}">
+            ${withPhotos ? photo(item) : ''}
+            <div class="dish__main">
+              <div class="dish__text">
+                <h4>${esc(item.name)}${item.tag ? ` <span class="tag">${esc(item.tag)}</span>` : ''}</h4>
+                ${item.desc ? `<p>${esc(item.desc)}</p>` : ''}
+              </div>
+              <div class="dish__buy">
+                ${item.options
+                  ? item.options.map((o, i) => buyButton(item.id + ':' + i, o.label, o.price)).join('')
+                  : buyButton(item.id, '', item.price)}
+              </div>
             </div>
           </li>`).join('')}
       </ul>
-    </section>`).join('');
+    </section>`;
+  }).join('');
 
   function buyButton(key, label, price) {
     return `<button class="add" type="button" data-add="${key}" aria-label="Add ${esc(products[key].name)}${label ? ' ' + esc(label) : ''} to order">
