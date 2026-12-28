@@ -181,6 +181,18 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; letter-spacing: 
 .add:hover, .add--in { background: var(--maroon); color: var(--paper); }
 .add:hover .add__plus, .add--in .add__qty { background: var(--paper); color: var(--maroon); }
 
+/* Featured section: large photo cards */
+.menu__cat--featured ul { display: grid; gap: 20px; margin-top: 16px; }
+.menu__cat--featured .dish { flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: hidden; border: 1px solid var(--maroon); border-radius: 4px; }
+.menu__cat--featured .dish__photo { width: 100%; height: auto; aspect-ratio: 5 / 4; border: 0; border-radius: 0; }
+.menu__cat--featured .dish__main { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 14px; padding: 16px; }
+.menu__cat--featured .dish .dish__text { flex: 1 1 auto; }
+.menu__cat--featured .dish h4 { font-size: 1.1rem; font-weight: 700; }
+@media (min-width: 760px) {
+  .menu__cat--featured { width: min(1120px, calc(100vw - 64px)); margin-left: 50%; transform: translateX(-50%); }
+  .menu__cat--featured ul { grid-template-columns: repeat(3, 1fr); }
+}
+
 /* ---------- Book + Visit ---------- */
 .book { text-align: center; padding: 72px var(--gutter); max-width: 640px; margin: 0 auto; }
 .book__mark { width: 110px; margin: 0 auto 20px; }

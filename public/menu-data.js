@@ -15,6 +15,7 @@ const full = (price) => [{ label: 'Full', price }];
 window.MENU = [
   {
     category: 'TM Flame Special',
+    featured: true, // large photo cards
     items: [
       { id: 'grilled-rahu-fish', image: 'images/menu/grilled-rahu-fish.jpg', name: 'Grilled Rahu Fish', tag: 'Seasonal', options: halfFull(1345, 2445) },
       { id: 'peshawari-maghaz-karahi', image: 'images/menu/peshawari-maghaz-karahi.jpg', name: 'Peshawari Maghaz Karahi', options: full(2645) },

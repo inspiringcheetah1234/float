@@ -79,7 +79,7 @@
   $('#menu-body').innerHTML = MENU.map((cat) => {
     const withPhotos = cat.items.some((item) => item.image);
     return `
-    <section class="menu__cat" id="cat-${slug(cat.category)}">
+    <section class="menu__cat${cat.featured ? ' menu__cat--featured' : ''}" id="cat-${slug(cat.category)}">
       <h3>${esc(cat.category)}</h3>
       ${cat.note ? `<p class="menu__note">${esc(cat.note)}</p>` : ''}
       <ul>
