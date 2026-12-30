@@ -5,6 +5,9 @@
 const MODES = { delivery: 'Delivery', pickup: 'Pickup', dinein: 'Table booking' };
 const clean = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
+// 0321 7654321, +92 321 7654321 and 0092... all become 923217654321, the format Meta's customer lists match on.
+const intlPhone = (v) => v.replace(/[^\d]/g, '').replace(/^00/, '').replace(/^0(?=3\d{9}$)/, '92');
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -19,7 +22,7 @@ module.exports = async function handler(req, res) {
     id: clean(b.id, 40),
     stage: b.stage === 'sent' ? 'sent' : 'started',
     name: clean(b.name, 80),
-    phone: clean(b.phone, 20).replace(/[\s-]/g, ''),
+    phone: intlPhone(clean(b.phone, 20)),
     type: MODES[b.mode] || '',
     items: clean(b.items, 1500),
     total: Math.max(0, Math.round(Number(b.total) || 0)),
