@@ -115,7 +115,7 @@
       </div>
 
       <!-- Step 2: checkout -->
-      <form class="drawer__step" id="step-checkout" hidden novalidate>
+      <form class="drawer__step" id="step-checkout" data-stage="contact" hidden novalidate>
         <fieldset class="modes">
           <legend class="sr-only">How would you like it?</legend>
           <label><input type="radio" name="mode" value="delivery" checked><span>Delivery</span></label>
@@ -136,6 +136,12 @@
           <p class="error" data-error="phone"></p>
         </div>
 
+        <div class="drawer__foot stage-contact">
+          <button class="btn btn--solid btn--block" type="submit">Continue</button>
+          <p class="muted small">When you continue, we save your name, number and order so we can help you finish it on WhatsApp.</p>
+        </div>
+
+        <div class="stage-details">
         <div data-for="delivery">
           <div class="field">
             <label for="f-address">Delivery address</label>
@@ -181,9 +187,10 @@
 
         <div class="summary" id="summary"></div>
         <p class="error" data-error="cart"></p>
+        </div>
 
-        <div class="drawer__foot">
-          <button class="btn btn--whatsapp btn--block" type="submit">
+        <div class="drawer__foot stage-details">
+          <button class="btn btn--whatsapp btn--block" type="submit" id="send-btn">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2L9 8.5z"/></svg>
             <span id="submit-label">Order on WhatsApp</span>
           </button>

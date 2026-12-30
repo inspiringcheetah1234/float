@@ -48,12 +48,16 @@ npm start              # http://localhost:3000
 
 ## Main website (`/`)
 
-`public/index.html` is the full restaurant site: the menu, a cart, and checkout for **delivery**, **pickup** or **booking a table** (with an optional pre-order). Checkout sends nothing to a server: it opens WhatsApp with the order, contact details and booking already written out, and the customer taps send.
+`public/index.html` is the full restaurant site: the menu, a cart, and checkout for **delivery**, **pickup** or **booking a table** (with an optional pre-order). Checkout opens WhatsApp with the order, contact details and booking already written out, and the customer taps send.
 
 - **WhatsApp number, address, hours, booking times:** `public/config.js`. Set `whatsapp` to the number that should receive orders (digits only, with country code, e.g. `923001234567`).
 - **Menu and prices:** `public/menu-data.js`, copied from the 3-page price list (December 2026).
 - Until `whatsapp` is a real number, checkout tells customers online ordering opens soon and points them to Instagram, so no order goes to a number nobody reads.
 - The waitlist page now lives at `/waitlist` (`public/waitlist.html` and `public/join.html`). Old `/home` links redirect to `/`.
+
+## Saved checkouts
+
+Checkout asks for name and phone first. Tapping **Continue** saves them with the cart to the Google Sheet (tab `Sheet1`, status "Not finished"); tapping Order/Book updates the same row to "Opened WhatsApp". Nothing is saved before a tap, and the form says so. It uses the same Apps Script and `SHEET_*` settings as the waitlist: `api/order.js` sends, `google-apps-script/Code.gs` writes. If saving fails, the order still goes to WhatsApp.
 
 ## Meta Pixel
 

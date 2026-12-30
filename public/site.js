@@ -310,6 +310,21 @@
     return errors;
   }
 
+  // Saves the checkout to the restaurant's Google Sheet (api/order.js). Runs only on a tap of
+  // Continue or Order/Book, and never holds up the order if saving fails.
+  const newId = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+  let orderId = newId();
+  const whenText = (d) => (d.scheduled && d.date && d.time ? `${d.date}, ${fmtTime(Number(d.time))}` : 'As soon as possible');
+  function saveOrder(d, stage) {
+    const details = stage !== 'sent' ? ''
+      : [d.mode === 'delivery' && `${d.address}, ${d.area}`, d.mode === 'dinein' && `${d.guests} guests`, whenText(d)].filter(Boolean).join(' · ');
+    const items = lines().map((l) => `${l.qty} × ${l.name}${l.size ? ' (' + l.size + ')' : ''}`).join(', ');
+    fetch('/api/order', {
+      method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: orderId, stage, mode: d.mode, name: d.name, phone: d.phone, items, total: subtotal(), details, notes: stage === 'sent' ? d.notes : '' }),
+    }).catch(() => {});
+  }
+
   function buildMessage(d) {
     const out = [`*The Mountain Flame — ${MODE_LABELS[d.mode]}*`, '', `*Name:* ${d.name}`, `*Phone:* ${d.phone}`];
     if (d.mode === 'delivery') out.push(`*Address:* ${d.address}, ${d.area}`);
@@ -342,12 +357,23 @@
     };
     d.scheduled = d.mode !== 'delivery' || get('when') === 'later';
 
-    const errors = validate(d);
+    const contactStep = form.dataset.stage === 'contact';
+    let errors = validate(d);
+    if (contactStep) errors = Object.fromEntries(Object.entries(errors).filter(([k]) => k === 'name' || k === 'phone'));
     if (Object.keys(errors).length) {
       Object.entries(errors).forEach(([k, msg]) => { const el = $(`[data-error="${k}"]`, form); if (el) el.textContent = msg; });
       const first = Object.keys(errors)[0];
       const field = form.elements[first];
       if (field && field.focus) field.focus(); else $(`[data-error="${first}"]`, form).scrollIntoView({ block: 'center' });
+      return;
+    }
+
+    if (contactStep) {
+      saveOrder(d, 'started');
+      form.dataset.stage = 'details';
+      form.scrollTop = 0;
+      const next = d.mode === 'delivery' ? form.address : form.date;
+      next.focus({ preventScroll: true });
       return;
     }
 
@@ -363,9 +389,11 @@
     // Bookings count as Schedule; delivery and pickup orders as Lead (no payment happens on the site).
     track(d.mode === 'dinein' ? 'Schedule' : 'Lead', { ...(count() ? cartParams() : {}), content_category: d.mode });
 
+    saveOrder(d, 'sent');
+
     // Give the pixel a moment to send before WhatsApp takes over. Keep this well under a second:
     // browsers only allow the new tab while it still counts as part of the tap.
-    const send = form.querySelector('button[type="submit"]');
+    const send = $('#send-btn');
     send.disabled = true;
     setTimeout(() => {
       send.disabled = false;
@@ -381,6 +409,8 @@
     cart = {};
     save();
     form.notes.value = '';
+    orderId = newId();
+    form.dataset.stage = 'contact';
     renderCart();
     closeDrawer();
     document.getElementById('menu').scrollIntoView();
