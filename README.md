@@ -55,9 +55,17 @@ npm start              # http://localhost:3000
 - Until `whatsapp` is a real number, checkout tells customers online ordering opens soon and points them to Instagram, so no order goes to a number nobody reads.
 - The waitlist page now lives at `/waitlist` (`public/waitlist.html` and `public/join.html`). Old `/home` links redirect to `/`.
 
-## Saved checkouts
+## Saved checkouts and the orders page (`/orders`)
 
-Checkout asks for name and phone first. Tapping **Continue** saves them with the cart to the Google Sheet (tab `Sheet1`, status "Not finished"); tapping Order/Book updates the same row to "Opened WhatsApp". Nothing is saved before a tap, and the form says so. It uses the same Apps Script and `SHEET_*` settings as the waitlist: `api/order.js` sends, `google-apps-script/Code.gs` writes. If saving fails, the order still goes to WhatsApp.
+Checkout asks for name and phone first. Tapping **Continue** saves them with the cart ("Not finished"); tapping Order/Book updates the same record ("Opened WhatsApp"). Nothing is saved before a tap, and the form says so. If saving fails, the order still goes to WhatsApp.
+
+`/orders` is a private page to see, search, message and mark checkouts, and download numbers for a Meta customer list. Set it up once in the Vercel project:
+
+1. **Storage → Create Database → Neon (Postgres)**, connected to this project. This sets `DATABASE_URL`.
+2. **Settings → Environment Variables:** add `ORDERS_PASSWORD` (at least 10 characters).
+3. Redeploy.
+
+Code: `api/order.js` saves, `api/orders.js` serves the page, `lib/db.js` creates the table on first use. If `google-apps-script/Code.gs` is deployed in the waitlist sheet, checkouts are also copied to its `Sheet1` tab.
 
 ## Meta Pixel
 

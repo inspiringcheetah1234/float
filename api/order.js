@@ -1,6 +1,9 @@
-// POST /api/order: saves a checkout to the Google Sheet, tab "Sheet1" (google-apps-script/Code.gs).
+// POST /api/order: saves a checkout to the orders database (shown at /orders) and, if its script
+// is up to date, to the Google Sheet (google-apps-script/Code.gs).
 // Called when the customer taps Continue ("started"), then again when they tap Order/Book ("sent").
-// Both calls carry the same id, so the sheet keeps one row per checkout.
+// Both calls carry the same id, so there is one row per checkout.
+
+const db = require('../lib/db');
 
 const MODES = { delivery: 'Delivery', pickup: 'Pickup', dinein: 'Table booking' };
 const clean = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
@@ -13,9 +16,6 @@ module.exports = async function handler(req, res) {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed' });
   }
-
-  const { SHEET_WEBHOOK_URL, SHEET_SECRET } = process.env;
-  if (!SHEET_WEBHOOK_URL || !SHEET_SECRET) return res.status(503).json({ error: 'Sheet not configured' });
 
   const b = req.body || {};
   const order = {
@@ -33,19 +33,26 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: 'Invalid order' });
   }
 
-  try {
-    const sheetRes = await fetch(SHEET_WEBHOOK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain' },
-      // "orderSecret", not "secret": a sheet still running the waitlist-only script then rejects
-      // this instead of adding it to the waitlist.
-      body: JSON.stringify({ orderSecret: SHEET_SECRET, order }),
-    });
-    const result = await sheetRes.json();
-    if (result.status !== 'ok') throw new Error(`Sheet responded: ${JSON.stringify(result)}`);
-    return res.status(201).json({ ok: true });
-  } catch (err) {
-    console.error('Failed to save order:', err);
-    return res.status(502).json({ error: 'Could not save' });
-  }
+  // Save to every place that is set up; the customer's order counts as saved if any of them worked.
+  const saves = [];
+  if (db.configured()) saves.push(db.saveOrder(order));
+  if (process.env.SHEET_WEBHOOK_URL && process.env.SHEET_SECRET) saves.push(saveToSheet(order));
+  if (!saves.length) return res.status(503).json({ error: 'No place to save orders is set up' });
+
+  const results = await Promise.allSettled(saves);
+  results.forEach((r) => { if (r.status === 'rejected') console.error('Failed to save order:', r.reason); });
+  if (results.some((r) => r.status === 'fulfilled')) return res.status(201).json({ ok: true });
+  return res.status(502).json({ error: 'Could not save' });
 };
+
+async function saveToSheet(order) {
+  const sheetRes = await fetch(process.env.SHEET_WEBHOOK_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain' },
+    // "orderSecret", not "secret": a sheet still running the waitlist-only script then rejects
+    // this instead of adding it to the waitlist.
+    body: JSON.stringify({ orderSecret: process.env.SHEET_SECRET, order }),
+  });
+  const result = await sheetRes.json();
+  if (result.status !== 'ok') throw new Error(`Sheet responded: ${JSON.stringify(result)}`);
+}
