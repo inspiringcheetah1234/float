@@ -38,7 +38,9 @@ export function createScene({ canvas, stage, small }) {
   renderer.setClearColor(0, 0);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  let dpr = Math.min(devicePixelRatio || 1, small ? 1.75 : 2);
+  // A phone screen has fewer pixels to fill than a laptop, so it can draw at its own full sharpness (3x on most phones).
+  const sharp = Math.min(devicePixelRatio || 1, small ? 3 : 2), softest = Math.min(sharp, small ? 2 : 1.25);
+  let dpr = sharp;
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0x081627, 8, 34);
@@ -293,9 +295,10 @@ export function createScene({ canvas, stage, small }) {
 
     renderer.render(scene, camera);
 
-    // If the device can't keep up, lower the resolution rather than the frame rate
-    if (dt > 0.03) slow++; else slow = Math.max(0, slow - 0.5);
-    if (slow > 40 && dpr > 0.8) { dpr = Math.max(0.8, dpr * 0.8); slow = 0; resize(); }
+    // If the device really can't keep up (under 24 fps), lower the resolution a step, but never far enough to look blurry.
+    // A steady 30 fps doesn't count: that is how phones run in Low Power Mode, and fewer pixels would not change it.
+    if (dt > 0.042) slow++; else slow = Math.max(0, slow - 0.5);
+    if (slow > 50 && dpr > softest) { dpr = Math.max(softest, dpr * 0.85); slow = 0; resize(); }
 
     const u = lockPx / LOCKUP;
     return { x: W / 2 - lockPx / 2, y: H / 2 - 72.5 * u, w: lockPx, show: smooth(ramp(p, 0.79, 0.86)) * (1 - smooth(ramp(q, 0, 0.05))) };
