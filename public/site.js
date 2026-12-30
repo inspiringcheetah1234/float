@@ -360,12 +360,21 @@
 
     const url = `https://wa.me/${R.whatsapp}?text=${encodeURIComponent(buildMessage(d))}`;
     $('#wa-retry').href = url;
-    // Opened inside the submit handler so browsers treat it as a user action.
     // Bookings count as Schedule; delivery and pickup orders as Lead (no payment happens on the site).
-    track(d.mode === 'dinein' ? 'Schedule' : 'Lead', { ...cartParams(), content_category: d.mode });
-    const win = window.open(url, '_blank', 'noopener');
-    if (!win) window.location.href = url;
-    showStep('sent');
+    track(d.mode === 'dinein' ? 'Schedule' : 'Lead', { ...(count() ? cartParams() : {}), content_category: d.mode });
+
+    // Give the pixel a moment to send before WhatsApp takes over. Keep this well under a second:
+    // browsers only allow the new tab while it still counts as part of the tap.
+    const send = form.querySelector('button[type="submit"]');
+    send.disabled = true;
+    setTimeout(() => {
+      send.disabled = false;
+      // No 'noopener' here: it makes window.open return null even when it worked, which
+      // would also send this page to WhatsApp and cut off the pixel request.
+      const win = window.open(url, '_blank');
+      if (win) { try { win.opener = null; } catch (e) { /* cross-origin */ } } else window.location.href = url;
+      showStep('sent');
+    }, 300);
   });
 
   $('#start-over').addEventListener('click', () => {
